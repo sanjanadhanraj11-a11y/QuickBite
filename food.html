@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>QuickBite Food Ordering</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #fff5e9;
+            text-align: center;
+            margin: 0;
+        }
+
+        header {
+            background-color: orange;
+            color: white;
+            padding: 20px;
+        }
+
+        h1 {
+            margin: 0;
+        }
+
+        .menu {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .food {
+            background-color: white;
+            width: 200px;
+            margin: 15px;
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        .food img {
+            width: 150px;
+            height: 120px;
+        }
+
+        button {
+            background-color: orange;
+            color: white;
+            border: none;
+            padding: 10px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        button:hover {
+            background-color: darkorange;
+        }
+
+        #cart {
+            background-color: white;
+            margin: 30px;
+            padding: 20px;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>QuickBite 🍔</h1>
+        <p>Order Your Favourite Food!</p>
+    </header>
+
+    <h2>Our Food Menu</h2>
+
+    <div class="menu">
+
+        <div class="food">
+            <h3>Pizza 🍕</h3>
+            <p>Price: ₹150</p>
+            <button onclick="addFood('Pizza',150)">
+                Add to Cart
+            </button>
+        </div>
+
+        <div class="food">
+            <h3>Burger 🍔</h3>
+            <p>Price: ₹100</p>
+            <button onclick="addFood('Burger',100)">
+                Add to Cart
+            </button>
+        </div>
+
+        <div class="food">
+            <h3>Sandwich 🥪</h3>
+            <p>Price: ₹80</p>
+            <button onclick="addFood('Sandwich',80)">
+                Add to Cart
+            </button>
+        </div>
+
+        <div class="food">
+            <h3>Pasta 🍝</h3>
+            <p>Price: ₹120</p>
+            <button onclick="addFood('Pasta',120)">
+                Add to Cart
+            </button>
+        </div>
+
+    </div>
+
+    <div id="cart">
+        <h2>My Cart 🛒</h2>
+
+        <p id="items">No items added</p>
+
+        <h3>Total: ₹<span id="total">0</span></h3>
+
+        <button onclick="placeOrder()">
+            Place Order
+        </button>
+    </div>
+
+    <script>
+
+        let total = 0;
+        let foodItems = [];
+
+        function addFood(name, price) {
+
+            foodItems.push(name);
+
+            total = total + price;
+
+            document.getElementById("items").innerHTML =
+                foodItems.join("<br>");
+
+            document.getElementById("total").innerHTML =
+                total;
+        }
+
+        function placeOrder() {
+
+            if (foodItems.length == 0) {
+                alert("Please add food to your cart!");
+            }
+            else {
+                alert("Your order has been placed!");
+
+                foodItems = [];
+                total = 0;
+
+                document.getElementById("items").innerHTML =
+                    "No items added";
+
+                document.getElementById("total").innerHTML = 0;
+            }
+        }
+
+    </script>
+
+</body>
+</html>
